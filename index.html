@@ -4,15 +4,16 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>AnyGeo: Any Scene, Any Horizon, Any Prior for Streaming 3D Reconstruction</title>
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
-<script defer src="links.js"></script><script defer src="page.js"></script>
+<script defer src="links.js"></script><link rel="stylesheet" href="edition.css"><script defer src="page.js"></script><script defer src="motion.js"></script>
 </head><body id="top">
 <header><nav><a class="brand" href="#top"><img src="mark.svg" alt="" width="33" height="33">AnyGeo</a>
-<a href="#film">Film</a><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></nav></header>
+<a href="#film">Film</a><a href="#overview">Overview</a><a href="#method">Method</a><a href="#gallery">Gallery</a><a href="#results">Results</a><a href="#citation">Citation</a></nav></header>
 <main>
 <section class="hero">
 <h1><em>AnyGeo:</em> Any Scene, Any Horizon, Any Prior<br> for Streaming 3D Reconstruction</h1>
-<div class="authors"><div><span>Muxin Liu</span><span>Xiaoyang Lyu</span><span>Muleilan Pei</span><span>TIANBO LIU</span></div>
-<div><span>Ziling Ji</span><span>Bo Wang</span><span>Shaoshuai Shi</span><span>Xiaojuan Qi</span></div></div>
+<div class="authors"><div><span>Muxin Liu<sup class="a1">1</sup></span><span>Xiaoyang Lyu<sup class="a1">1</sup></span><span>Muleilan Pei<sup class="a2">2</sup></span><span>TIANBO LIU<sup class="a1">1</sup></span></div>
+<div><span>Ziling Ji<sup class="a3">3</sup></span><span>Bo Wang<sup class="a1">1</sup></span><span>Shaoshuai Shi<sup class="a4">4</sup></span><span>Xiaojuan Qi<sup class="a1">1</sup></span></div></div>
+<div class="institutions"><span><sup class="a1">1</sup>The University of Hong Kong</span><span><sup class="a2">2</sup>The Hong Kong University of Science and Technology</span><span><sup class="a3">3</sup>Fudan University</span><span><sup class="a4">4</sup>Voyager Research, DiDi</span></div>
 <div class="resources">
 <a data-link="paper"><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM13 2v6h6M9 12h6M9 16h5"/></svg>Paper / arXiv</a>
 <a data-link="code"><svg viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg>Code</a>
@@ -23,14 +24,35 @@
 <section id="overview" class="block">
 <small>Overview</small><h2>Metric 3D from a single camera</h2>
 <p>AnyGeo reconstructs scenes at real-world scale as video arrives. A shared model predicts metric depth for individual images and video frames. A geometric optimizer estimates camera motion and intrinsics, using any measurements already available.</p>
-<div class="trio"><article><b>01</b><h3>Any Scene</h3>Recover the shape of a still room or follow a player moving across a court. Temporal memory keeps track of visible details as the view changes.</article>
-<article><b>02</b><h3>Any Horizon</h3>Follow a drive from the first turn to the full route. A fixed-size memory lets the depth predictor process long videos without storing every past frame.</article>
-<article><b>03</b><h3>Any Prior</h3>Supply camera intrinsics, poses or depth when available. AnyGeo uses those measurements as constraints and solves for the missing geometry.</article></div>
+<div class="trio">
+<article><video loop muted playsinline preload="none" src="media/scene.mp4" poster="media/scene.jpg" aria-label="A moving subject in a reconstructed bedroom"></video><b>01</b><h3>Any Scene</h3>Track a moving subject while preserving the geometry of the room around it.</article>
+<article><video loop muted playsinline preload="none" src="media/route.mp4" poster="media/route.jpg" aria-label="A camera trajectory through a reconstructed street"></video><b>02</b><h3>Any Horizon</h3>Follow a camera through city streets. The depth predictor keeps a fixed-size memory as the route grows.</article>
+<article><video loop muted playsinline preload="none" src="media/prior.mp4" poster="media/prior.jpg" aria-label="White Room reconstructed using depth and camera intrinsics"></video><b>03</b><h3>Any Prior</h3>Use known intrinsics and depth to recover the camera path. This view fuses ground-truth depth using the estimated poses.</article>
+</div>
+<button class="toggle" id="clips">Pause previews</button>
 </section>
-<section id="method" class="block"><small>Method</small><h2>How AnyGeo works</h2>
-<p>First, AnyGeo predicts metric geometry independently for selected keyframes. Bundle adjustment uses these predictions to estimate camera parameters. The same network then streams depth with the refined camera parameters and a memory of previous views.</p>
-<button class="zoom" aria-label="Enlarge architecture figure"><img loading="lazy" src="media/method.jpg" alt="AnyGeo architecture, from keyframe predictions and geometric optimization to streaming metric depth"></button>
-<p class="note">Camera intrinsics modulate global features. Correspondences align local features across frames, and visibility gates control which details the model reuses.</p></section>
+<div class="methodBand"><section id="method" class="block"><small>Method &nbsp; / &nbsp; Figure 2</small><h2>How AnyGeo works</h2>
+<p>One network predicts depth twice. Single frames anchor the camera estimates, then a streaming pass uses those estimates to reconstruct the scene over time.</p>
+<div id="machine">
+<div class="diagram">
+<img src="media/method.jpg" alt="AnyGeo, from video frames through prior-aware bundle adjustment to streaming metric depth">
+<svg viewBox="0 0 1100 272" aria-hidden="true">
+<g><rect x="8" y="39" width="281" height="201"/><path d="M95 139H115 M207 139H298 M95 73H120 M283 73H292V109H298"/><rect class="frame" x="16" y="48" width="76" height="35"/></g>
+<g><rect x="295" y="32" width="277" height="199"/><path d="M340 86V100 M416 86V100 M491 86V100 M307 138H450 M450 138L482 130L526 145"/><circle cx="375" cy="142" r="5"/><circle cx="433" cy="138" r="5"/></g>
+<g><rect x="618" y="40" width="185" height="169"/><path d="M569 139H624 M670 92V103 M668 174V187H707V174 M720 139H735 M784 139H809"/><rect class="slot" x="648" y="145" width="6" height="7" style="animation-delay:0.0s"/><rect class="slot" x="657" y="145" width="6" height="7" style="animation-delay:0.22s"/><rect class="slot" x="666" y="145" width="6" height="7" style="animation-delay:0.44s"/><rect class="slot" x="675" y="145" width="6" height="7" style="animation-delay:0.66s"/><rect class="slot" x="684" y="145" width="6" height="7" style="animation-delay:0.88s"/></g>
+<g><rect x="804" y="94" width="264" height="140"/><path d="M559 228V239H936V229"/><path class="result" d="M827 219Q850 223 870 219T915 219T959 219T1005 224T1054 222"/><circle class="camera" cx="0" cy="0" r="5"/></g>
+</svg></div>
+<div class="tools"><button id="cycle">Pause animation</button><button class="zoom" data-src="media/method.jpg" aria-label="Enlarge architecture figure">Full figure</button></div>
+</div>
+<div class="stages" aria-label="Architecture stages"><button>Metric depth</button><button>Camera optimization</button><button>Streaming memory</button><button>Reconstruction</button></div>
+<p id="explain"></p>
+</section></div>
+<section id="gallery" class="block"><small>Scene gallery &nbsp; / &nbsp; Supplementary Figure 5</small>
+<h2>Geometry across scenes</h2>
+<p class="note">Colored curves trace the estimated camera paths. Wireframe cameras mark selected viewpoints. Select a reconstruction to enlarge it.</p>
+<div class="filters"><button>Indoor</button><button>Outdoor</button><button>Dynamic</button></div>
+<div id="scenes"></div>
+</section>
 <section id="results" class="block"><small>Results</small><h2>Depth estimation</h2>
 <p class="note">Each task averages five benchmarks. Lower AbsRel means less depth error. Higher δ₁ means more pixels fall within the accuracy threshold.</p>
 <div class="pair" id="depth"></div>
@@ -38,6 +60,9 @@
 <p class="note">SE(3) preserves scale errors. Sim(3) also corrects for scale. Each comparison lists three baselines by trajectory error. AUC measures relative pose accuracy.</p>
 <div id="pose"></div>
 <h3>Camera trajectories</h3>
+<p class="note">After Sim(3) alignment, the estimated path in green follows the ground truth in gray. Each plot reports trajectory error for one sequence.</p>
+<button class="zoom" aria-label="Enlarge the trajectory plots"><img loading="lazy" src="media/paths.webp" alt="Camera path comparisons on 7Scenes, NRGBD and Sintel from Figure 3"></button>
+<h3>Dense reconstructions</h3>
 <p class="note">The dotted line traces the ground truth. Color tracks time along each estimated path in White Room and KITTI 06.</p>
 <button class="zoom" aria-label="Enlarge trajectory comparison"><img loading="lazy" src="media/reconstruction.jpg" alt="Trajectories from ViPE, LingBot-Map, MapAnything, VGGT-Omega and AnyGeo"></button>
 </section>
@@ -45,5 +70,5 @@
 <p class="note">The BibTeX entry will be available when the preprint is released.</p>
 </section></main>
 <footer><a href="#top">AnyGeo</a>Streaming 3D Reconstruction</footer>
-<dialog><button>Close</button><img alt=""></dialog>
+<dialog><button>Close</button><button id="size">Zoom in</button><img alt=""></dialog>
 </body></html>

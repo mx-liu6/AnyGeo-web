@@ -13,9 +13,14 @@ const buttons=['Intro','Any Scene','Any Horizon','Any Prior','Method','Results']
 });
 (film.ontimeupdate=()=>buttons.forEach((b,i)=>{if(film.currentTime>=times[i]&&film.currentTime<(times[i+1]||Infinity))b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')}))();
 const modal=$('dialog');
-document.querySelectorAll('.zoom').forEach(btn=>btn.onclick=()=>{
- const pic=$('dialog img');pic.src=btn.firstChild.src;pic.alt=btn.firstChild.alt;modal.showModal();modal.scrollTo(0,0)
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('.zoom');if(!btn)return;
+ const pic=$('dialog img');pic.src=btn.dataset.src||btn.querySelector('img').src;
+ pic.alt=btn.querySelector('img')?.alt||btn.getAttribute('aria-label');
+ modal.classList.remove('large');$('#size').textContent='Zoom in';
+ modal.showModal();modal.scrollTo(0,0)
 });
+$('#size').onclick=()=>{$('#size').textContent=modal.classList.toggle('large')?'Fit figure':'Zoom in'};
 $('dialog button').onclick=()=>modal.close();
 // Main paper, Tables 1–4. Baselines are ordered by AbsRel or ATE for the selected task.
 const depthData=[
