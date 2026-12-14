@@ -1,1 +1,1 @@
-const links = { paper: '', arxiv: '', code: '', model: '' };
+const links = { paper: '', code: '', model: '' };

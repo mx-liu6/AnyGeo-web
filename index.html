@@ -4,27 +4,22 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>AnyGeo: Any Scene, Any Horizon, Any Prior for Streaming 3D Reconstruction</title>
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
-<script defer src="links.js"></script><script defer src="page.js"></script><script defer src="court.js"></script>
+<script defer src="links.js"></script><script defer src="page.js"></script>
 </head><body id="top">
 <header><nav><a class="brand" href="#top"><img src="mark.svg" alt="" width="33" height="33">AnyGeo</a>
-<a href="#overview">Overview</a><a href="#film">Film</a><a href="#method">Method</a><a href="#results">Results</a></nav></header>
+<a href="#film">Film</a><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></nav></header>
 <main>
 <section class="hero">
 <h1><em>AnyGeo:</em> Any Scene, Any Horizon, Any Prior<br> for Streaming 3D Reconstruction</h1>
 <div class="authors"><div><span>Muxin Liu</span><span>Xiaoyang Lyu</span><span>Muleilan Pei</span><span>TIANBO LIU</span></div>
 <div><span>Ziling Ji</span><span>Bo Wang</span><span>Shaoshuai Shi</span><span>Xiaojuan Qi</span></div></div>
 <div class="resources">
-<a data-link="paper"><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM13 2v6h6M9 12h6M9 16h5"/></svg>Paper</a>
-<a data-link="arxiv"><svg viewBox="0 0 24 24"><path d="M4 3l16 18M18 4L4 20M8 3l12 14"/></svg>arXiv</a>
+<a data-link="paper"><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM13 2v6h6M9 12h6M9 16h5"/></svg>Paper / arXiv</a>
 <a data-link="code"><svg viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg>Code</a>
 <a data-link="model"><span aria-hidden="true">🤗</span>Hugging Face</a>
-<a href="#film" class="play"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l13 8-13 8z"/></svg>Watch film</a>
-</div>
-<figure id="viewer">
-<img src="media/court.jpg" alt="A tennis player reconstructed in 3D at five instants on a clay court.">
-<canvas hidden tabindex="0" aria-label="Tennis point cloud. Drag or use arrow keys to rotate. Press Home to reset."></canvas>
-<figcaption><span>DAVIS Tennis &nbsp; / &nbsp; Five moments in one reconstruction</span><div hidden id="controls"><span>Drag to rotate</span><button id="pause">Pause</button><button id="reset">Reset</button></div></figcaption>
-</figure></section>
+</div></section>
+<section id="film" aria-label="Project film"><div class="player"><video controls playsinline preload="metadata" poster="media/poster.jpg" src="media/overview.mp4"><track kind="subtitles" srclang="zh" label="简体中文" src="media/zh.vtt"></video><button id="start" aria-label="Play project film" hidden><svg viewBox="0 0 32 32" width="32" height="32"><path d="M9 4L28 16 9 28Z" fill="white"/></svg></button></div>
+<div class="chapters"></div></section>
 <section id="overview" class="block">
 <small>Overview</small><h2>Metric 3D from a single camera</h2>
 <p>AnyGeo reconstructs scenes at real-world scale as video arrives. A shared model predicts metric depth for individual images and video frames. A geometric optimizer estimates camera motion and intrinsics, using any measurements already available.</p>
@@ -32,19 +27,22 @@
 <article><b>02</b><h3>Any Horizon</h3>Follow a drive from the first turn to the full route. A fixed-size memory lets the depth predictor process long videos without storing every past frame.</article>
 <article><b>03</b><h3>Any Prior</h3>Supply camera intrinsics, poses or depth when available. AnyGeo uses those measurements as constraints and solves for the missing geometry.</article></div>
 </section>
-<div class="dark"><section id="film" class="block"><small>Project film &nbsp; / &nbsp; 02:00</small><h2>Reconstruction in motion</h2>
-<video controls playsinline preload="metadata" poster="media/poster.jpg" src="media/overview.mp4"><track kind="subtitles" srclang="zh" label="简体中文" src="media/zh.vtt"></video>
-<div class="chapters"></div></section></div>
 <section id="method" class="block"><small>Method</small><h2>How AnyGeo works</h2>
 <p>First, AnyGeo predicts metric geometry independently for selected keyframes. Bundle adjustment uses these predictions to estimate camera parameters. The same network then streams depth with the refined camera parameters and a memory of previous views.</p>
 <button class="zoom" aria-label="Enlarge architecture figure"><img loading="lazy" src="media/method.jpg" alt="AnyGeo architecture, from keyframe predictions and geometric optimization to streaming metric depth"></button>
 <p class="note">Camera intrinsics modulate global features. Correspondences align local features across frames, and visibility gates control which details the model reuses.</p></section>
 <section id="results" class="block"><small>Results</small><h2>Depth estimation</h2>
-<div class="switch"><button aria-pressed="true">Video depth</button><button aria-pressed="false">Monocular metric depth</button></div>
-<div id="chart" aria-live="polite"></div>
+<p class="note">Each task averages five benchmarks. Lower AbsRel means less depth error. Higher δ₁ means more pixels fall within the accuracy threshold.</p>
+<div class="pair" id="depth"></div>
+<h2>Camera pose estimation</h2>
+<p class="note">SE(3) preserves scale errors. Sim(3) also corrects for scale. Each comparison lists three baselines by trajectory error. AUC measures relative pose accuracy.</p>
+<div id="pose"></div>
 <h3>Camera trajectories</h3>
 <p class="note">The dotted line traces the ground truth. Color tracks time along each estimated path in White Room and KITTI 06.</p>
 <button class="zoom" aria-label="Enlarge trajectory comparison"><img loading="lazy" src="media/reconstruction.jpg" alt="Trajectories from ViPE, LingBot-Map, MapAnything, VGGT-Omega and AnyGeo"></button>
+</section>
+<section id="citation" class="block"><small>Reference</small><h2>Citation</h2>
+<p class="note">The BibTeX entry will be available when the preprint is released.</p>
 </section></main>
 <footer><a href="#top">AnyGeo</a>Streaming 3D Reconstruction</footer>
 <dialog><button>Close</button><img alt=""></dialog>
