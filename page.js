@@ -4,7 +4,7 @@ document.querySelectorAll('[data-link]').forEach(a=>{
  if(url)a.href=url;
  else {a.setAttribute('aria-disabled','true');a.setAttribute('role','link');a.tabIndex=0;a.setAttribute('aria-label',a.textContent+' coming soon')}
 });
-const film=$('video'),times=[0,6,26,74,86,96];
+const film=$('video'),times=[0,6,21,74,86,96];
 const buttons=['Intro','Any Scene','Any Horizon','Any Prior','Method','Results'].map((name,i)=>{
  const t=times[i],btn=document.createElement('button');
  btn.innerHTML='<span>0'+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')+'</span>'+name;
