@@ -3,11 +3,12 @@ const previews=[...document.querySelectorAll('article video')];
 let playClips=!reduce.matches, playStages=playClips, stage=0,elapsed=0,previous=0;
 const stages=[...document.querySelectorAll('.stages button')];
 const diagram=$('.diagram');
+const titles=['Recover scale from one frame','Estimate the camera motion','Carry detail across frames','Bring the views together'];
 const text=[
- 'AnyGeo predicts metric depth for individual keyframes. These depth maps anchor the scale of the reconstruction.',
- 'Bundle adjustment combines reprojection error with metric depth constraints. If intrinsics, depth or poses are known, the optimizer solves only for the unknowns.',
- 'The same weights now process video with refined camera intrinsics. Correspondences align features, and visibility gates determine which details to reuse.',
- 'The camera poses place each depth map in a common coordinate system. The result is a dense reconstruction at real-world scale.'
+ 'AnyGeo estimates metric depth for each keyframe. The inverse depth view shows the player against the more distant court.',
+ 'The player moves, but the court stays still. Bundle adjustment uses correspondences and metric depth to refine camera poses and intrinsics, keeping known parameters fixed.',
+ 'The same network processes the stream using the refined intrinsics. It aligns features across views and reuses details that remain visible.',
+ 'Each camera pose places a depth map in a shared coordinate system. Here, five moments of one rally appear together at the same scale.'
 ];
 function choose(buttons,index){
  buttons.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index)));
@@ -15,13 +16,17 @@ function choose(buttons,index){
 function displayStage(n){
  stage=n;elapsed=0;
  choose(stages,n);$('#explain').textContent=text[n];
- [...diagram.querySelectorAll('g')].forEach((g,i)=>g.classList.toggle('active',i===n));
- diagram.style.setProperty('--focus',[2,36,71,98][n]+'%');
+ $('#step').textContent='0'+(n+1)+' / 04';
+ $('#stageTitle').textContent=titles[n];
+ diagram.querySelectorAll('figure').forEach((fig,i)=>{
+  fig.classList.toggle('current',i===n);fig.setAttribute('aria-hidden',String(i!==n));
+ });
 }
 const visible=new Set();
 function update(){
  const moving=visible.has($('#machine'))&&!document.hidden&&playStages;
  diagram.classList.toggle('running',moving);
+ $("#cycle").classList.toggle("off",!playStages);$("#clips").classList.toggle("off",!playClips);
  $('#cycle').textContent=playStages?'Pause animation':'Play animation';
  $('#clips').textContent=playClips?'Pause previews':'Play previews';
  previews.forEach(v=>{
@@ -38,8 +43,8 @@ setInterval(()=>{
  }
  previous=now;
 },120);
-stages.forEach((btn,i)=>btn.onclick=()=>{playStages=false;displayStage(i);update()});
-$('#cycle').onclick=()=>{playStages=!playStages;update()};
+stages.forEach((btn,i)=>btn.onclick=()=>{diagram.classList.add('manual');playStages=false;displayStage(i);update()});
+$('#cycle').onclick=()=>{diagram.classList.remove('manual');playStages=!playStages;update()};
 $('#clips').onclick=()=>{playClips=!playClips;update()};
 displayStage(0);update();
 const observer=new IntersectionObserver(entries=>{

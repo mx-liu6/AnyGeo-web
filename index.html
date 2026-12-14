@@ -27,26 +27,29 @@
 <div class="trio">
 <article><video loop muted playsinline preload="none" src="media/scene.mp4" poster="media/scene.jpg" aria-label="A moving subject in a reconstructed bedroom"></video><b>01</b><h3>Any Scene</h3>Track a moving subject while preserving the geometry of the room around it.</article>
 <article><video loop muted playsinline preload="none" src="media/route.mp4" poster="media/route.jpg" aria-label="A camera trajectory through a reconstructed street"></video><b>02</b><h3>Any Horizon</h3>Follow a camera through city streets. The depth predictor keeps a fixed-size memory as the route grows.</article>
-<article><video loop muted playsinline preload="none" src="media/prior.mp4" poster="media/prior.jpg" aria-label="White Room reconstructed using depth and camera intrinsics"></video><b>03</b><h3>Any Prior</h3>Use known intrinsics and depth to recover the camera path. This view fuses ground-truth depth using the estimated poses.</article>
+<article><video loop muted playsinline preload="none" src="media/room-loop.mp4" poster="media/room-still.jpg" aria-label="White Room reconstructed using depth and camera intrinsics"></video><b>03</b><h3>Any Prior</h3>Use known intrinsics and depth to recover the camera path. This view fuses ground-truth depth using the estimated poses.</article>
 </div>
 <button class="toggle" id="clips">Pause previews</button>
 </section>
-<div class="methodBand"><section id="method" class="block"><small>Method &nbsp; / &nbsp; Figure 2</small><h2>How AnyGeo works</h2>
-<p>One network predicts depth twice. Single frames anchor the camera estimates, then a streaming pass uses those estimates to reconstruct the scene over time.</p>
+<section id="method" class="block">
+<small>Method</small>
+<h2>How AnyGeo works</h2>
 <div id="machine">
-<div class="diagram">
-<img src="media/method.jpg" alt="AnyGeo, from video frames through prior-aware bundle adjustment to streaming metric depth">
-<svg viewBox="0 0 1100 272" aria-hidden="true">
-<g><rect x="8" y="39" width="281" height="201"/><path d="M95 139H115 M207 139H298 M95 73H120 M283 73H292V109H298"/><rect class="frame" x="16" y="48" width="76" height="35"/></g>
-<g><rect x="295" y="32" width="277" height="199"/><path d="M340 86V100 M416 86V100 M491 86V100 M307 138H450 M450 138L482 130L526 145"/><circle cx="375" cy="142" r="5"/><circle cx="433" cy="138" r="5"/></g>
-<g><rect x="618" y="40" width="185" height="169"/><path d="M569 139H624 M670 92V103 M668 174V187H707V174 M720 139H735 M784 139H809"/><rect class="slot" x="648" y="145" width="6" height="7" style="animation-delay:0.0s"/><rect class="slot" x="657" y="145" width="6" height="7" style="animation-delay:0.22s"/><rect class="slot" x="666" y="145" width="6" height="7" style="animation-delay:0.44s"/><rect class="slot" x="675" y="145" width="6" height="7" style="animation-delay:0.66s"/><rect class="slot" x="684" y="145" width="6" height="7" style="animation-delay:0.88s"/></g>
-<g><rect x="804" y="94" width="264" height="140"/><path d="M559 228V239H936V229"/><path class="result" d="M827 219Q850 223 870 219T915 219T959 219T1005 224T1054 222"/><circle class="camera" cx="0" cy="0" r="5"/></g>
-</svg></div>
-<div class="tools"><button id="cycle">Pause animation</button><button class="zoom" data-src="media/method.jpg" aria-label="Enlarge architecture figure">Full figure</button></div>
+<div class="stages" aria-label="Architecture stages">
+<button>Metric depth</button><button>Camera optimization</button><button>Streaming memory</button><button>Reconstruction</button>
 </div>
-<div class="stages" aria-label="Architecture stages"><button>Metric depth</button><button>Camera optimization</button><button>Streaming memory</button><button>Reconstruction</button></div>
-<p id="explain"></p>
-</section></div>
+<div class="diagram">
+<div class="visual">
+<figure class="reveal"><img src="media/rgb0.webp" alt="A tennis player on a clay court"><img src="media/depth0.webp" alt="Predicted inverse depth for the same frame"></figure>
+<figure class="duo"><img src="media/rgb1.webp" alt="First keyframe"><img src="media/rgb4.webp" alt="Later keyframe"></figure>
+<figure class="sequence"><img src="media/rgb0.webp" alt="Video frame at instant 1"><img src="media/rgb2.webp" alt="Video frame at instant 3"><img src="media/rgb3.webp" alt="Video frame at instant 4"><img src="media/depth0.webp" alt="Inverse depth at instant 1"><img src="media/depth2.webp" alt="Inverse depth at instant 3"><img src="media/depth3.webp" alt="Inverse depth at instant 4"></figure>
+<figure class="cloud"><img src="media/key-9.webp" alt="Five instants reconstructed on a single tennis court"></figure>
+</div>
+<div class="description"><small id="step"></small><h3 id="stageTitle"></h3><p id="explain"></p></div>
+</div>
+<div class="tools"><button id="cycle">Pause animation</button><button class="zoom" data-src="media/method.jpg" aria-label="Enlarge architecture figure">View full architecture</button></div>
+</div>
+</section>
 <section id="gallery" class="block"><small>Scene gallery &nbsp; / &nbsp; Supplementary Figure 5</small>
 <h2>Geometry across scenes</h2>
 <p class="note">Colored curves trace the estimated camera paths. Wireframe cameras mark selected viewpoints. Select a reconstruction to enlarge it.</p>
